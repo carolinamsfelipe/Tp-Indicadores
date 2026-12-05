@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISSPA, la fecha del quiebre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Paleta de la presentación: berenjena, rosa, celeste. Una columna pensada para celular. */
+:root{--bg:#2B0F2A;--panel:#4A1D45;--line:#5A3A50;--ink:#FFE9F2;--mute:#C9A7BD;--pink:#EE8AB6;--sky:#A9D4EC;
+--display:"Fraunces",Georgia,serif;--body:"Manrope",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.1}
+h2{font-size:22px}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);font-weight:700}
+.hero{display:flex;flex-direction:column;gap:10px}
+.big{font-family:var(--display);font-size:clamp(88px,26vw,150px);line-height:.9;color:var(--pink)}
+.big small{font-size:.28em;color:var(--mute);margin-left:.15em;font-family:var(--body);font-weight:600}
+.lead{color:var(--ink);font-size:18px;max-width:46ch}
+section{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border-radius:14px;padding:18px}
+.formula{font-family:var(--display);font-size:clamp(20px,5.2vw,28px);display:flex;flex-direction:column;gap:12px}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .3em}
+.frac>span:first-child{border-bottom:2px solid var(--ink);padding:0 .3em .1em}
+.frac>span:last-child{padding:.1em .3em 0}
+.note{color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+td:first-child{font-family:var(--display);font-size:18px;color:var(--sky);white-space:nowrap}
+.tw{overflow-x:auto}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.ctl output{color:var(--sky);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--pink);height:32px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pink);color:#2B0F2A;border-color:var(--pink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.out div{background:var(--bg);border-radius:10px;padding:10px 4px}
+.out b{display:block;font-family:var(--display);font-size:clamp(28px,8vw,40px);font-variant-numeric:tabular-nums;color:var(--pink)}
+.out span{font-size:12px;color:var(--mute)}
+svg{width:100%;height:auto;display:block}
+.ax{fill:var(--mute);font-size:11px;font-family:var(--body)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:no-preference){.big{transition:color .2s}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <p class="eyebrow">Taller de Indicadores Económicos · UADE</p>
+  <h1>ISSPA: Índice de Sostenibilidad del Sistema Previsional Argentino</h1>
+  <div class="big" id="bigdate" aria-live="polite">11 de marzo</div>
+  <p class="lead">Ese día se acaban los aportes de toda la vida de la generación nacida en 2024. Del día siguiente al 31 de diciembre, paga el Tesoro.</p>
+</header>
+
+<section aria-labelledby="f">
+  <h2 id="f">La fórmula</h2>
+  <div class="card formula">
+    <div>ISSPA<sub>C</sub>(t) =<span class="frac"><span>Nₜ · (1 − μ) · Ā · τ</span><span>J*ₜ₊₆₅ · ρ</span></span></div>
+    <p class="note" style="font-family:var(--body)">Arriba, lo que aporta en toda su vida la generación nacida en t. Abajo, lo que cuesta un año de jubilaciones cuando esa generación se retira, en t + 65. Se lee en años de haber medio por jubilado; multiplicado por 365 da el día del año hasta el que alcanzan los aportes.</p>
+  </div>
+  <div class="card tw">
+    <table>
+      <thead><tr><th>Símbolo</th><th>Qué es</th><th>Dato y fuente</th></tr></thead>
+      <tbody>
+        <tr><td>Nₜ</td><td>Nacidos vivos</td><td>DEIS (2024), RENAPER (2025) y 3 escenarios</td></tr>
+        <tr><td>1 − μ</td><td>Supervivencia hasta los 65</td><td>ONU WPP 2024 (84,2 % a los 65 años)</td></tr>
+        <tr><td>Ā</td><td>Años de aporte</td><td>14,57 años · 35 ondas EPH INDEC (IC 13,8–15,3)</td></tr>
+        <tr><td>τ</td><td>Alícuota</td><td>21,77 % · Ley 24.241 (11 % + 10,77 % SIPA)</td></tr>
+        <tr><td>J*</td><td>Pasivos legales en t + 65</td><td>CELADE / INDEC (65+ varones, 60+ mujeres)</td></tr>
+        <tr><td>ρ</td><td>Tasa de sustitución</td><td>40,3 % · ANSES / SIPA (haber medio sobre salario)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="s">
+  <h2 id="s">Probalo vos</h2>
+  <p class="note">Mové las palancas de la generación nacida en 2024 y mirá hasta qué día alcanzan sus aportes. Cada punto es un día del año.</p>
+  <div class="card" style="display:flex;flex-direction:column;gap:16px">
+    <div class="seg" id="pre" role="group" aria-label="Escenarios del informe">
+      <button type="button" data-t="1.04" data-a="14.57">Inercial</button>
+      <button type="button" data-t="1.22" data-a="18">Reformas moderadas</button>
+      <button type="button" data-t="1.35" data-a="22">Productividad</button>
+    </div>
+    <div class="ctl"><label for="tgf">Hijos por mujer <output id="tgfo"></output></label><input id="tgf" type="range" min="1.04" max="2.1" step="0.01" value="1.04"></div>
+    <div class="ctl"><label for="apo">Años de aporte (Ā) <output id="apoo"></output></label><input id="apo" type="range" min="10" max="25" step="0.1" value="14.57"></div>
+    <div class="ctl"><label for="rho">Tasa de sustitución (ρ) <output id="rhoo"></output></label><input id="rho" type="range" min="30" max="60" step="0.1" value="40.3"></div>
+    <div class="out" aria-live="polite">
+      <div><b id="od">11 mar</b><span>último día cubierto</span></div>
+      <div><b id="on">70</b><span>días del año</span></div>
+      <div><b id="oi">0,191</b><span>ISSPA, años de haber</span></div>
+    </div>
+    <svg id="cal" viewBox="0 0 600 200" role="img" aria-label="Los 365 días del año; en rosa, los cubiertos por los aportes"></svg>
+    <p class="note">Rosa: días que alcanzan los aportes. Apagado: lo paga el Tesoro. El informe fija la base en 0,191 años (70 días) para la cohorte 2024, con Ā = 14,57, τ = 21,77 % y ρ = 40,3 %.</p>
+  </div>
+</section>
+
+<section aria-labelledby="l">
+  <h2 id="l">Qué mide y qué no</h2>
+  <ul>
+    <li>Es una identidad contable: no modela si la gente cambia su conducta cuando suben los aportes.</li>
+    <li>Supone que la generación 2024 tendrá la misma densidad de aportes que hoy.</li>
+    <li>Cuenta solo aportes; deja afuera impuestos asignados y saltos de productividad.</li>
+    <li>No es una proyección de caja: es un termómetro de cuánto puede sostener cada generación con sus propios aportes.</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Fuentes:</b> DEIS, RENAPER, ONU WPP 2024, INDEC (EPH), ANSES y Ley 24.241.</p>
+  <p>UADE · Taller de Indicadores Económicos</p>
+</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id); const fm=(x,n)=>x.toFixed(n).replace(".",",");
+const BASE=0.191, A0=14.57, T0=1.04, R0=40.3;
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"], MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"], DM=[31,28,31,30,31,30,31,31,30,31,30,31];
+function fecha(d){let m=0; d=Math.min(Math.max(d,1),365); while(d>DM[m]){d-=DM[m];m++} return [d,m]}
+function draw(){
+  const t=+$("tgf").value,a=+$("apo").value,r=+$("rho").value;
+  const isspa=BASE*(t/T0)*(a/A0)*(R0/r); const dias=Math.min(365,Math.round(isspa*365)); const [d,m]=fecha(dias);
+  $("tgfo").textContent=fm(t,2); $("apoo").textContent=fm(a,1)+" años"; $("rhoo").textContent=fm(r,1)+" %";
+  $("od").textContent=d+" "+MES[m]; $("on").textContent=dias; $("oi").textContent=fm(isspa,3);
+  $("bigdate").textContent=d+" de "+MESL[m];
+  let g=""; const C=26,P=22,X0=14,Y0=10;
+  for(let k=0;k<365;k++){g+=`<circle cx="${X0+(k%C)*P+7}" cy="${Y0+Math.floor(k/C)*P+7}" r="7" fill="${k<dias?'var(--pink)':'var(--line)'}"/>`}
+  $("cal").innerHTML=g;
+}
+["tgf","apo","rho"].forEach(i=>$(i).addEventListener("input",draw));
+document.querySelectorAll("#pre button").forEach(b=>b.addEventListener("click",()=>{$("tgf").value=b.dataset.t;$("apo").value=b.dataset.a;$("rho").value=R0;draw()}));
+draw();
+</script>
+</body>
+</html>
