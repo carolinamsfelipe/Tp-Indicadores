@@ -3,85 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ISSPA, la fecha del quiebre</title>
+<script>
+/* Escala: en "sitio de escritorio" del celular el viewport de layout (~980px) es mucho mayor que la pantalla (~370px).
+   Medimos esa relación y agrandamos la raíz para que 1rem se vea igual que en un celular normal. */
+(function(){var d=document.documentElement;
+function s(){var sw=screen.width||0,w=d.clientWidth,u=1;
+if(sw&&matchMedia("(pointer:coarse)").matches&&w/sw>1.25)u=Math.min(w/sw,4);
+d.style.setProperty("--u",u.toFixed(3));}
+s();addEventListener("resize",s);addEventListener("orientationchange",s);})();
+</script>
+<title>ISSPA: hasta qué día alcanzan los aportes de una generación</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Paleta de la presentación: berenjena, rosa, celeste. Una columna pensada para celular. */
-:root{--bg:#2B0F2A;--panel:#4A1D45;--line:#5A3A50;--ink:#FFE9F2;--mute:#C9A7BD;--pink:#EE8AB6;--sky:#A9D4EC;
---display:"Fraunces",Georgia,serif;--body:"Manrope",system-ui,sans-serif;color-scheme:dark}
+/* Paleta: berenjena, rosa, celeste. Todo en rem: una sola escala (--u) la controla.
+   --u = 1 en celular normal y en PC; >1 solo en "sitio de escritorio" en celular (lo setea el JS del <head>). */
+:root{--bg:#2B0F2A;--panel:#4A1D45;--line:#5A3A50;--ink:#FFE9F2;--mute:#D9BBCF;--edge:#9A8095;--pink:#EE8AB6;--sky:#A9D4EC;
+--display:"Fraunces",Georgia,serif;--body:"Manrope",system-ui,sans-serif;color-scheme:dark;--u:1;--pad:1rem}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55}
-main{max-width:720px;margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:28px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;font-size:calc(16px*var(--u))}
+@media (min-width:900px) and (pointer:fine){html{font-size:calc(18px*var(--u))}:root{--pad:1.5rem}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.6;overflow-wrap:break-word}
+main{container-type:inline-size;max-width:40rem;margin:0 auto;padding:1.5rem var(--pad) 3rem;display:flex;flex-direction:column;gap:2rem}
 h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
-h1{font-size:clamp(28px,7vw,40px);line-height:1.1}
-h2{font-size:27px}
+h1{font-size:1.85rem;line-height:1.12}
+h2{font-size:1.65rem;line-height:1.15}
+@media (min-width:900px) and (pointer:fine){h1{font-size:2.3rem}h2{font-size:1.8rem}}
 p{margin:0}
-.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink);font-weight:700}
-.hero{display:flex;flex-direction:column;gap:10px}
-.big{font-family:var(--display);font-size:clamp(88px,26vw,150px);line-height:.9;color:var(--pink)}
+.eyebrow{font-size:.95rem;letter-spacing:.07em;text-transform:uppercase;color:var(--pink);font-weight:700;line-height:1.35}
+.hero{display:flex;flex-direction:column;gap:.75rem}
+.big{font-family:var(--display);font-size:clamp(3rem,16.5cqw,7.5rem);line-height:.95;color:var(--pink);text-wrap:balance}
 .big small{font-size:.28em;color:var(--mute);margin-left:.15em;font-family:var(--body);font-weight:600}
-.lead{color:var(--ink);font-size:21px;max-width:46ch}
-section{display:flex;flex-direction:column;gap:14px}
-.card{background:var(--panel);border-radius:14px;padding:18px}
-.formula{font-family:var(--display);font-size:clamp(20px,5.2vw,28px);display:flex;flex-direction:column;gap:12px}
-.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .3em}
-.frac>span:first-child{border-bottom:2px solid var(--ink);padding:0 .3em .1em}
-.frac>span:last-child{padding:.1em .3em 0}
-.note{color:var(--mute);font-size:16px}
-table{width:100%;border-collapse:collapse;font-size:16px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-td:first-child{font-family:var(--display);font-size:22px;color:var(--sky);white-space:nowrap}
+.lead{color:var(--ink);font-size:1.3rem;line-height:1.5;max-width:34em}
+section{display:flex;flex-direction:column;gap:1rem}
+.card{background:var(--panel);border-radius:1rem;padding:1.1rem}
+.note{color:var(--mute);font-size:1rem;line-height:1.55}
+.sub{font-size:1.2rem}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{text-align:left;padding:.55rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:.95rem;text-transform:uppercase;letter-spacing:.05em}
+td:first-child{font-family:var(--display);font-size:1.4rem;color:var(--sky);white-space:nowrap}
 .tw{overflow-x:auto}
-.ctl{display:flex;flex-direction:column;gap:6px}
-.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:600}
-.ctl output{color:var(--sky);font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--pink);height:32px}
-.seg{display:flex;gap:8px}
-.seg button{font-size:14px;flex:1;min-width:0;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+@container (max-width:36rem){
+  .tw table,.tw tbody,.tw tr,.tw td{display:block}
+  .tw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tw tr{padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .tw tr:first-child{padding-top:0}.tw tr:last-child{border-bottom:0;padding-bottom:0}
+  .tw td{border:0;padding:0}
+  .tw td:first-child{font-size:1.6rem;line-height:1.2}
+  .tw td:nth-child(2){font-weight:700}
+  .tw td:nth-child(3){color:var(--mute);font-size:1rem;line-height:1.5}
+}
+.ctl{display:flex;flex-direction:column;gap:.35rem}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;font-weight:600;line-height:1.3}
+.ctl output{color:var(--sky);font-variant-numeric:tabular-nums;font-size:1.2rem;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--pink);height:2.75rem;margin:0}
+.seg{display:flex;gap:.5rem}
+.seg button{flex:1;min-width:0;min-height:3rem;padding:.5rem .3rem;border-radius:.75rem;border:1px solid var(--edge);background:transparent;color:var(--ink);font-family:inherit;font-size:1rem;line-height:1.2;font-weight:700;cursor:pointer}
+@container (max-width:36rem){.seg{flex-direction:column}.seg button{min-height:3.1rem;font-size:1.1rem}}
 .seg button[aria-pressed=true]{background:var(--pink);color:#2B0F2A;border-color:var(--pink)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
-.out div{background:var(--bg);border-radius:10px;padding:10px 4px}
-.out b{display:block;font-family:var(--display);font-size:clamp(28px,8vw,40px);font-variant-numeric:tabular-nums;color:var(--pink)}
-.out span{font-size:14px;color:var(--mute)}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;text-align:center}
+.out div{background:var(--bg);border-radius:.75rem;padding:.7rem .3rem}
+.out b{display:block;font-family:var(--display);font-size:clamp(1.5rem,7.4cqw,2.5rem);line-height:1.15;font-variant-numeric:tabular-nums;color:var(--pink);white-space:nowrap}
+.out span{display:block;font-size:.95rem;line-height:1.3;color:var(--mute)}
 svg{width:100%;height:auto;display:block}
-.ax{fill:var(--mute);font-size:11px;font-family:var(--body)}
-ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+ul{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.75rem}
+footer{color:var(--mute);font-size:1rem;border-top:1px solid var(--line);padding-top:1rem;display:flex;flex-direction:column;gap:.4rem}
 @media (prefers-reduced-motion:no-preference){.big{transition:color .2s}}
 
-/* ---------- Fórmula con scroll ---------- */
+/* ---------- Fórmula fija (sticky) ---------- */
 .scrolly{position:relative;display:block}
-.stick{position:sticky;top:0;z-index:2;padding:12px 0 14px;background:linear-gradient(var(--bg) 82%,transparent)}
-.stick .card{padding:16px 14px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.eq{font-family:var(--display);font-size:clamp(18px,5.6vw,32px);display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:.25em;white-space:nowrap}
-.eq .frac{margin:0 .15em}
-.eq .frac>span:first-child{transition:border-color .35s}
-.t{display:inline-block;padding:.05em .18em;border-radius:8px;transition:opacity .35s,color .35s,background-color .35s,transform .35s}
+.stick{position:sticky;top:0;z-index:2;padding:.4rem 0 .6rem;background:linear-gradient(var(--bg) 85%,transparent)}
+.stick .card{padding:.65rem .5rem .6rem;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+/* El JS (fitEq) achica la fórmula si no entra: nunca desborda. Tamaño base: 4.6% del ancho de columna. */
+.eq{font-family:var(--display);font-size:clamp(1.1rem,6cqw,2rem);display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:.2em;white-space:nowrap;max-width:100%}
+.eq .frac{margin:0 .1em}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle}
+.frac>span:first-child{border-bottom:2px solid var(--ink);padding:0 .3em .1em;transition:border-color .35s}
+.frac>span:last-child{padding:.1em .3em 0}
+.t{display:inline-block;padding:.05em .12em;border-radius:8px;transition:opacity .35s,color .35s,background-color .35s,transform .35s}
 .t.x{color:var(--mute)}
-.eq.focus .t{opacity:.28}
-.eq.focus .t.on{opacity:1;color:var(--pink);background:rgba(238,138,182,.16);transform:translateY(-2px)}
+.eq.focus .t{opacity:.7}
+.eq.focus .t.on{opacity:1;color:var(--pink);background:rgba(238,138,182,.10);box-shadow:inset 0 0 0 2px var(--pink);transform:translateY(-2px)}
 .eq.focus .frac>span:first-child{border-color:rgba(255,233,242,.35)}
-.chip{margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px;color:var(--mute);min-height:1.6em}
-.chip b{font-family:var(--display);color:var(--sky);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;transition:opacity .25s}
-.dots{display:flex;gap:5px;justify-content:center;margin-top:10px}
-.dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
-.dots i.on{background:var(--pink);transform:scale(1.35)}
-.steps{display:flex;flex-direction:column;gap:0;padding-bottom:4vh}
-.step{min-height:0;display:flex;align-items:center;padding:7px 0}
-.step .card{width:100%;padding:20px;opacity:.55;transform:translateY(6px);transition:opacity .45s,transform .45s;display:flex;flex-direction:column;gap:10px}
+.chip{margin-top:.4rem;padding:0 .5rem;display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;font-size:1rem;line-height:1.3;color:var(--mute)}
+.chip b{font-family:var(--display);color:var(--sky);font-size:1.3rem;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.dots{display:flex;gap:.35rem;justify-content:center;margin-top:.4rem}
+.dots i{width:.4rem;height:.4rem;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.dots i.on{background:var(--pink);transform:scale(1.4)}
+.steps{display:flex;flex-direction:column;gap:.9rem;padding:.4rem 0 3rem}
+.step{display:flex;align-items:center}
+.step .card{width:100%;padding:1.2rem;opacity:.85;transform:translateY(6px);transition:opacity .45s,transform .45s;display:flex;flex-direction:column;gap:.65rem}
 .step.on .card{opacity:1;transform:none}
-.step .k{font-family:var(--display);font-size:34px;color:var(--pink);line-height:1}
-.step h3{margin:0;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:700}
-.step .val{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.step .val b{font-family:var(--display);font-size:42px;color:var(--sky);font-weight:600;font-variant-numeric:tabular-nums}
-.step .src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px}
-.calc{font-family:var(--display);font-size:clamp(21px,5.6vw,27px);text-align:center;line-height:1.6}
+.step .k{font-family:var(--display);font-size:2.2rem;color:var(--pink);line-height:1}
+.step h3{margin:0;font-size:.95rem;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:700;line-height:1.35}
+.step .val{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.step .val b{font-family:var(--display);font-size:2.6rem;line-height:1.1;color:var(--sky);font-weight:600;font-variant-numeric:tabular-nums}
+.step .src{font-size:.95rem;line-height:1.45;color:var(--mute);border-top:1px solid var(--line);padding-top:.55rem}
+.calc{font-family:var(--display);font-size:1.45rem;text-align:center;line-height:1.55}
 .calc b{color:var(--pink)}
-@media (prefers-reduced-motion:reduce){.t,.step .card,.dots i{transition:none}.step .card{transform:none}}
+@media (prefers-reduced-motion:reduce){.t,.step .card,.dots i,.frac>span:first-child,.chip b{transition:none}.step .card{transform:none}}
+@media (max-height:620px){.chip{display:none}}
+@media (max-height:500px){.stick{position:static}}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+th[scope=row]{text-transform:none;letter-spacing:0;font-family:var(--display);font-size:1.4rem;color:var(--sky);white-space:nowrap;font-weight:600;text-align:left;padding:.55rem .4rem;border-bottom:1px solid var(--line);vertical-align:top}
+@container (max-width:36rem){.tw tbody th{display:block;font-size:1.6rem;line-height:1.2;border:0;padding:0}}
+
+/* ---------- Claridad: "En simple", pregunta del hero, leyenda ---------- */
+.q{font-size:1.3rem;line-height:1.45;color:var(--ink);max-width:34em}
+.hero .lead{font-size:1.2rem;color:var(--ink)}
+.simple{background:rgba(169,212,236,.1);border-left:4px solid var(--sky);border-radius:.5rem;padding:.6rem .8rem;font-size:1.05rem;line-height:1.5;color:var(--ink)}
+.simple b{color:var(--sky)}
+.step p,.analogy p{max-width:36em}
+.analogy h3{margin:0 0 .4rem;font-size:.95rem;letter-spacing:.07em;text-transform:uppercase;color:var(--pink);font-weight:700}
+.analogy{display:flex;flex-direction:column;gap:.5rem}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:1rem;color:var(--ink)}
+.legend span{display:inline-flex;align-items:center;gap:.45rem}
+.legend i{width:.9rem;height:.9rem;border-radius:50%;display:inline-block}
+.legend .a{background:var(--pink)}.legend .b{background:transparent;box-shadow:inset 0 0 0 2px var(--edge)}
+#sum{font-size:1.1rem;line-height:1.45;color:var(--ink)}
+#sum b{color:var(--pink)}
+.glos{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -89,103 +133,126 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding
 <header class="hero">
   <p class="eyebrow">Taller de Indicadores Económicos · UADE</p>
   <h1>ISSPA: Índice de Sostenibilidad del Sistema Previsional Argentino</h1>
-  <div class="big" id="bigdate" aria-live="polite">11 de marzo</div>
-  <p class="lead">Ese día se acaban los aportes de toda la vida de la generación nacida en 2024. Del día siguiente al 31 de diciembre, paga el Tesoro.</p>
+  <p class="q">Los aportes de toda la vida de un bebé nacido en 2024 alcanzan para pagar las jubilaciones de un año solo hasta el…</p>
+  <div class="big" id="bigdate">11 de marzo</div>
+  <p class="lead">Del 12 de marzo al 31 de diciembre, esas jubilaciones las paga el Tesoro (el Estado, con impuestos).</p>
 </header>
 
+<div class="card analogy">
+  <h3>Cómo pensarlo</h3>
+  <p>Imaginá que cada generación tiene una cuenta de ahorro. Todo lo que aportan sus integrantes durante su vida laboral se deposita ahí.</p>
+  <p>Cuando llegan a la edad de jubilarse, esa cuenta paga las jubilaciones de un año, pero solo hasta cierto día. Este índice calcula cuál es ese día.</p>
+  <p class="note">Es una analogía: en la realidad, los aportes de hoy pagan las jubilaciones de hoy. El índice separa una generación para poder medirla.</p>
+</div>
+
 <section aria-labelledby="f">
-  <h2 id="f">La fórmula, término por término</h2>
-  <p class="note">Bajá despacio: la fórmula queda fija y se resalta la parte que se explica.</p>
+  <h2 id="f">Cómo se calcula, paso a paso</h2>
+  <p>El índice sale de una división. Arriba va lo que aporta la generación. Abajo, lo que cuesta pagar un año de jubilaciones.</p>
+  <p class="note">Bajá despacio: la fórmula queda fija arriba y se ilumina la parte que se explica en cada paso.</p>
 
   <div class="scrolly">
     <div class="stick">
       <div class="card">
-        <div class="eq" id="eq" aria-label="ISSPA sub C de t igual a N sub t por uno menos mu por A barra por tau, sobre J estrella en t más 65 por rho">
+        <div class="eq" id="eq" role="img" aria-label="ISSPA de la generación igual a nacidos vivos por proporción que sobrevive hasta los 65 por años de aporte por parte del salario que se aporta, dividido personas en edad de jubilarse en t más 65 por haber medio como proporción del salario">
           <span class="t" data-k="res">ISSPA<sub>C</sub>(t)</span><span class="t x">=</span><span class="frac"><span><span class="t" data-k="N">Nₜ</span><span class="t x">·</span><span class="t" data-k="mu">(1 − μ)</span><span class="t x">·</span><span class="t" data-k="A">Ā</span><span class="t x">·</span><span class="t" data-k="tau">τ</span></span><span><span class="t" data-k="J">J*ₜ₊₆₅</span><span class="t x">·</span><span class="t" data-k="rho">ρ</span></span></span>
         </div>
-        <div class="chip" aria-live="polite"><span id="chipL">Cohorte nacida en 2024</span><b id="chipV">t = 2024</b></div>
+        <div class="chip" aria-hidden="true"><span id="chipL">Generación nacida en 2024</span><b id="chipV">t = 2024</b></div>
         <div class="dots" id="dots" aria-hidden="true"></div>
       </div>
     </div>
 
     <div class="steps">
-      <div class="step" data-hl="" data-l="Cohorte nacida en 2024" data-v="t = 2024"><div class="card">
+      <div class="step" data-hl="" data-l="Generación nacida en 2024" data-v="t = 2024"><div class="card">
         <h3>La idea</h3>
-        <p>El índice compara dos cosas de <b>una misma generación</b>: arriba, todo lo que va a aportar en su vida laboral; abajo, lo que cuesta pagar un año de jubilaciones cuando esa generación llegue a la edad de retiro.</p>
-        <p class="note">Tomamos la generación nacida en <b>t = 2024</b>, que se jubila en <b>t + 65 = 2089</b>.</p>
+        <p>Tomamos a todas las personas nacidas el mismo año. A ese grupo lo llamamos <b>generación</b> (en economía, “cohorte”).</p>
+        <p>Calculamos dos cosas: cuánto aporta ese grupo en toda su vida y cuánto cuesta pagar un año de jubilaciones cuando llegue a la edad de retiro.</p>
+        <p class="note">Usamos la generación nacida en <b>2024</b> (t = 2024), que se jubila 65 años después, en <b>2089</b> (t + 65).</p>
       </div></div>
 
-      <div class="step" data-hl="N,mu,A,tau" data-l="Numerador" data-v="lo que entra"><div class="card">
-        <h3>Numerador · lo que entra</h3>
-        <p>Cuántos nacen, cuántos llegan vivos a trabajar y jubilarse, cuántos años aportan y qué parte del salario se va al sistema. Multiplicado, es el <b>total de aportes de la cohorte</b>, medido en salarios.</p>
+      <div class="step" data-hl="N,mu,A,tau" data-l="Arriba" data-v="lo que entra"><div class="card">
+        <h3>Arriba · lo que entra</h3>
+        <p>Para sumar los aportes necesitamos cuatro datos: cuántos nacen, cuántos de ellos llegan vivos a los 65, cuántos años aporta cada uno y qué parte del sueldo va al sistema.</p>
+        <p>Al multiplicarlos, da el <b>total de aportes de la generación</b>, medido en sueldos.</p>
+        <p class="simple"><b>En simple:</b> es todo lo que aporta la generación a lo largo de su vida.</p>
       </div></div>
 
-      <div class="step" data-hl="N" data-l="Nacidos vivos" data-v="413.135"><div class="card">
-        <span class="k">Nₜ</span><h3>Nacidos vivos en el año t</h3>
-        <p>El tamaño de la generación. Es la variable más sensible: con la natalidad en caída, cada cohorte nueva es más chica y aporta menos en total.</p>
+      <div class="step" data-hl="N" data-l="Cuántos nacieron" data-v="413.135"><div class="card">
+        <span class="k" aria-hidden="true">Nₜ</span><h3>Dato 1 · Cuántos nacieron</h3>
+        <p>Es el tamaño de la generación y el dato que más pesa: si nacen menos bebés, la generación aporta menos en total. Y la natalidad está en caída.</p>
         <div class="val"><b>413.135</b><span class="note">nacimientos en 2024</span></div>
-        <p class="src">DEIS 2024 · RENAPER 2025 · 3 escenarios de fecundidad</p>
+        <p class="simple"><b>En simple:</b> menos nacimientos hoy significan menos aportantes dentro de unas décadas.</p>
+        <p class="src">Fuentes: DEIS 2024 · RENAPER 2025 · 3 escenarios de fecundidad (hijos por mujer)</p>
       </div></div>
 
-      <div class="step" data-hl="mu" data-l="Supervivencia a los 65" data-v="84,2 %"><div class="card">
-        <span class="k">1 − μ</span><h3>Supervivencia hasta los 65</h3>
-        <p>μ es la mortalidad acumulada; 1 − μ, la proporción que sobrevive hasta la edad de retiro. Se calcula encadenando las probabilidades de supervivencia de cada tramo de edad, con la tabla del año en que se vive cada tramo.</p>
+      <div class="step" data-hl="mu" data-l="Llegan vivos a los 65" data-v="84,2 %"><div class="card">
+        <span class="k" aria-hidden="true">1 − μ</span><h3>Dato 2 · Cuántos llegan a los 65</h3>
+        <p>No todos los que nacen llegan a la edad de jubilarse. La letra griega μ (“mu”) es la parte que muere antes; <b>1 − μ</b> es la parte que sobrevive.</p>
+        <p>Se calcula tramo por tramo de edad, con la tabla de mortalidad del año en que esas personas viven cada tramo.</p>
         <div class="val"><b>84,2 %</b><span class="note">llega a los 65</span></div>
-        <p class="src">ONU, World Population Prospects 2024</p>
+        <p class="simple"><b>En simple:</b> de cada 100 bebés nacidos en 2024, unos 84 llegan a los 65 años.</p>
+        <p class="src">Fuente: ONU, World Population Prospects 2024</p>
       </div></div>
 
-      <div class="step" data-hl="A" data-l="Años de aporte promedio" data-v="14,57 años"><div class="card">
-        <span class="k">Ā</span><h3>Años de aporte promedio</h3>
-        <p>Cuántos años aporta en promedio cada persona en su vida activa. Es bajo por la informalidad: el requisito legal son 30 años, pero el promedio efectivo queda en menos de la mitad.</p>
-        <div class="val"><b>14,57</b><span class="note">años · IC 95 %: 13,8 – 15,3</span></div>
-        <p class="src">Calibrado con 35 ondas de la EPH (INDEC)</p>
+      <div class="step" data-hl="A" data-l="Años de aporte" data-v="14,57 años"><div class="card">
+        <span class="k" aria-hidden="true">Ā</span><h3>Dato 3 · Años de aporte</h3>
+        <p>Ā (“A barra”) es el promedio de años que aporta cada persona en su vida laboral. Es bajo por la informalidad: mucha gente trabaja sin que su empleo esté registrado.</p>
+        <div class="val"><b>14,57</b><span class="note">años · rango probable: 13,8 a 15,3</span></div>
+        <p class="simple"><b>En simple:</b> la ley pide 30 años de aportes para jubilarse, pero en promedio se aportan menos de la mitad.</p>
+        <p class="src">Fuente: calibrado con 35 ondas de la Encuesta Permanente de Hogares, EPH (INDEC). El rango es un intervalo de confianza del 95 %.</p>
       </div></div>
 
-      <div class="step" data-hl="tau" data-l="Alícuota de aportes" data-v="21,77 %"><div class="card">
-        <span class="k">τ</span><h3>Alícuota</h3>
-        <p>La parte del salario que va al sistema previsional: el aporte personal del trabajador más la contribución patronal al SIPA.</p>
-        <div class="val"><b>21,77 %</b><span class="note">= 11 % + 10,77 %</span></div>
-        <p class="src">Ley 24.241 · Anuario ANSES</p>
+      <div class="step" data-hl="tau" data-l="Parte del sueldo que se aporta" data-v="21,77 %"><div class="card">
+        <span class="k" aria-hidden="true">τ</span><h3>Dato 4 · Parte del sueldo que se aporta</h3>
+        <p>τ (“tau”) es el porcentaje del sueldo que va al sistema de jubilaciones (su nombre técnico es “alícuota”). Suma dos partes: el aporte del trabajador y la contribución del empleador al SIPA, el sistema público de jubilaciones.</p>
+        <div class="val"><b>21,77 %</b><span class="note">= 11 % (trabajador) + 10,77 % (empleador)</span></div>
+        <p class="simple"><b>En simple:</b> de cada 100 pesos de sueldo, casi 22 van al sistema.</p>
+        <p class="src">Fuentes: Ley 24.241 · Anuario ANSES</p>
       </div></div>
 
-      <div class="step" data-hl="J,rho" data-l="Denominador" data-v="lo que sale"><div class="card">
-        <h3>Denominador · lo que sale</h3>
-        <p>Cuánta gente cobra cuando la cohorte se jubila y qué haber cobra cada uno en relación al salario. Es el <b>costo de un año de jubilaciones</b> en t + 65, en las mismas unidades que el numerador.</p>
+      <div class="step" data-hl="J,rho" data-l="Abajo" data-v="lo que sale"><div class="card">
+        <h3>Abajo · lo que sale</h3>
+        <p>Ahora vemos el costo. Hace falta saber cuánta gente está en edad de jubilarse en 2089 y cuánto cobra cada una comparado con un sueldo.</p>
+        <p>Al multiplicarlos, da el <b>costo de un año de jubilaciones</b> en 2089, medido en sueldos, igual que lo de arriba.</p>
+        <p class="simple"><b>En simple:</b> es lo que cuesta pagar un año de jubilaciones.</p>
       </div></div>
 
-      <div class="step" data-hl="J" data-l="Pasivos legales en 2089" data-v="t + 65"><div class="card">
-        <span class="k">J*ₜ₊₆₅</span><h3>Pasivos legales en t + 65</h3>
-        <p>Personas en edad de jubilarse en 2089: varones de 65 o más y mujeres de 60 o más. El asterisco marca que se cuenta por edad legal de retiro y no solo la población de 65+.</p>
-        <p class="src">Proyecciones CELADE / INDEC</p>
+      <div class="step" data-hl="J" data-l="Edad de jubilarse en 2089" data-v="t + 65"><div class="card">
+        <span class="k" aria-hidden="true">J*ₜ₊₆₅</span><h3>Dato 5 · Gente en edad de jubilarse</h3>
+        <p>J* (“J asterisco”) cuenta las personas en edad de jubilarse en 2089 (t + 65): varones de 65 o más y mujeres de 60 o más.</p>
+        <p>El asterisco avisa que se usa la edad legal de retiro y no solo la población de 65 años o más. En la jerga técnica, son los “pasivos legales”.</p>
+        <p class="simple"><b>En simple:</b> contamos a quienes, por ley, ya pueden jubilarse ese año.</p>
+        <p class="src">Fuente: proyecciones CELADE / INDEC</p>
       </div></div>
 
-      <div class="step" data-hl="rho" data-l="Tasa de sustitución" data-v="40,3 %"><div class="card">
-        <span class="k">ρ</span><h3>Tasa de sustitución</h3>
-        <p>El haber medio como proporción del salario medio. Hace que el denominador quede en salarios, igual que el numerador, y el cociente no tenga unidades monetarias.</p>
-        <div class="val"><b>40,3 %</b><span class="note">haber medio / salario</span></div>
-        <p class="src">ANSES / SIPA, diciembre 2023</p>
+      <div class="step" data-hl="rho" data-l="Cuánto cobra un jubilado" data-v="40,3 %"><div class="card">
+        <span class="k" aria-hidden="true">ρ</span><h3>Dato 6 · Cuánto cobra un jubilado</h3>
+        <p>ρ (“ro”) es el haber medio (lo que cobra en promedio un jubilado) como proporción del sueldo medio. Su nombre técnico es “tasa de sustitución”.</p>
+        <p>Así el costo queda medido en sueldos, igual que los aportes, y el resultado final no tiene pesos: son años.</p>
+        <div class="val"><b>40,3 %</b><span class="note">haber medio / sueldo medio</span></div>
+        <p class="simple"><b>En simple:</b> un jubilado promedio cobra algo más de 4 de cada 10 pesos de un sueldo promedio.</p>
+        <p class="src">Fuente: ANSES / SIPA, diciembre 2023</p>
       </div></div>
 
-      <div class="step" data-hl="res" data-l="Resultado cohorte 2024" data-v="0,191 años"><div class="card">
+      <div class="step" data-hl="res" data-l="Resultado, generación 2024" data-v="0,191 años"><div class="card">
         <h3>El resultado</h3>
-        <p>El cociente se lee en <b>años de jubilaciones</b> que la cohorte paga con sus propios aportes.</p>
-        <p class="calc">ISSPA = <b>0,191</b> años<br>0,191 × 365 = <b>70 días</b> → <b>11 de marzo</b></p>
-        <p class="note">Hasta el 11 de marzo alcanzan los aportes de toda la vida de la generación 2024. Del 12 de marzo al 31 de diciembre, paga el Tesoro.</p>
+        <p>Al dividir lo de arriba por lo de abajo, el resultado se lee en <b>años de jubilaciones</b>: cuántos años de jubilaciones paga la generación con sus propios aportes.</p>
+        <p class="calc">ISSPA = <b>0,191</b> años<br>0,191 × 365 = <b>70 días</b><br>→ <b>11 de marzo</b></p>
+        <p class="simple"><b>En simple:</b> los aportes de la generación 2024 cubren menos de un quinto (19 %) de un año de jubilaciones. Hasta el 11 de marzo alcanzan; del 12 de marzo al 31 de diciembre, paga el Tesoro.</p>
       </div></div>
     </div>
   </div>
 
-  <h2 style="font-size:18px">Resumen de variables</h2>
-  <div class="card tw">
+  <h2 class="sub">Resumen: qué significa cada símbolo</h2>
+  <div class="card tw" tabindex="0" role="region" aria-label="Resumen de variables (se desliza hacia los costados)">
     <table>
-      <thead><tr><th>Símbolo</th><th>Qué es</th><th>Dato y fuente</th></tr></thead>
+      <thead><tr><th scope="col">Símbolo</th><th scope="col">Qué es</th><th scope="col">Dato y fuente</th></tr></thead>
       <tbody>
-        <tr><td>Nₜ</td><td>Nacidos vivos</td><td>DEIS (2024), RENAPER (2025) y 3 escenarios</td></tr>
-        <tr><td>1 − μ</td><td>Supervivencia hasta los 65</td><td>ONU WPP 2024 (84,2 % a los 65 años)</td></tr>
-        <tr><td>Ā</td><td>Años de aporte</td><td>14,57 años · 35 ondas EPH INDEC (IC 13,8–15,3)</td></tr>
-        <tr><td>τ</td><td>Alícuota</td><td>21,77 % · Ley 24.241 (11 % + 10,77 % SIPA)</td></tr>
-        <tr><td>J*</td><td>Pasivos legales en t + 65</td><td>CELADE / INDEC (65+ varones, 60+ mujeres)</td></tr>
-        <tr><td>ρ</td><td>Tasa de sustitución</td><td>40,3 % · ANSES / SIPA (haber medio sobre salario)</td></tr>
+        <tr><th scope="row">Nₜ</th><td>Cuántos nacieron</td><td>413.135 nacimientos en 2024 · DEIS (2024), RENAPER (2025) y 3 escenarios de fecundidad</td></tr>
+        <tr><th scope="row">1 − μ</th><td>Cuántos llegan vivos a los 65</td><td>84,2 % · ONU, World Population Prospects 2024</td></tr>
+        <tr><th scope="row">Ā</th><td>Años de aporte de cada persona, en promedio</td><td>14,57 años (rango probable 13,8 a 15,3) · 35 ondas de la EPH (INDEC)</td></tr>
+        <tr><th scope="row">τ</th><td>Parte del sueldo que se aporta</td><td>21,77 % = 11 % + 10,77 % al SIPA · Ley 24.241</td></tr>
+        <tr><th scope="row">J*</th><td>Gente en edad de jubilarse en 2089</td><td>Varones de 65 o más y mujeres de 60 o más · CELADE / INDEC</td></tr>
+        <tr><th scope="row">ρ</th><td>Cuánto cobra un jubilado comparado con un sueldo</td><td>40,3 % · ANSES / SIPA</td></tr>
       </tbody>
     </table>
   </div>
@@ -193,38 +260,42 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding
 
 <section aria-labelledby="s">
   <h2 id="s">Probalo vos</h2>
-  <p class="note">Mové las palancas de la generación nacida en 2024 y mirá hasta qué día alcanzan sus aportes. Cada punto es un día del año.</p>
-  <div class="card" style="display:flex;flex-direction:column;gap:16px">
+  <p>Cambiá los datos de la generación nacida en 2024 y mirá hasta qué día alcanzan sus aportes. Cada punto del dibujo es un día del año.</p>
+  <div class="card" style="display:flex;flex-direction:column;gap:1.1rem">
     <div class="seg" id="pre" role="group" aria-label="Escenarios del informe">
-      <button type="button" data-t="1.04" data-a="14.57">Inercial</button>
-      <button type="button" data-t="1.22" data-a="18">Reformas moderadas</button>
-      <button type="button" data-t="1.35" data-a="22">Productividad</button>
+      <button type="button" data-t="1.04" data-a="14.57" aria-pressed="true">Inercial</button>
+      <button type="button" data-t="1.22" data-a="18" aria-pressed="false">Reformas moderadas</button>
+      <button type="button" data-t="1.35" data-a="22" aria-pressed="false">Productividad</button>
     </div>
-    <div class="ctl"><label for="tgf">Hijos por mujer <output id="tgfo"></output></label><input id="tgf" type="range" min="1.04" max="2.1" step="0.01" value="1.04"></div>
-    <div class="ctl"><label for="apo">Años de aporte (Ā) <output id="apoo"></output></label><input id="apo" type="range" min="10" max="25" step="0.1" value="14.57"></div>
-    <div class="ctl"><label for="rho">Tasa de sustitución (ρ) <output id="rhoo"></output></label><input id="rho" type="range" min="30" max="60" step="0.1" value="40.3"></div>
-    <div class="out" aria-live="polite">
+    <div class="ctl"><label for="tgf">Hijos por mujer <output id="tgfo" aria-hidden="true"></output></label><input id="tgf" type="range" min="1.04" max="2.1" step="0.01" value="1.04"><span class="note">Más hijos, más aportantes en el futuro.</span></div>
+    <div class="ctl"><label for="apo">Años de aporte (Ā) <output id="apoo" aria-hidden="true"></output></label><input id="apo" type="range" min="10" max="25" step="0.1" value="14.57"><span class="note">Cuántos años aporta cada persona en promedio.</span></div>
+    <div class="ctl"><label for="rho">Cuánto cobra un jubilado (ρ) <output id="rhoo" aria-hidden="true"></output></label><input id="rho" type="range" min="30" max="60" step="0.1" value="40.3"><span class="note">Como porcentaje de un sueldo. Cuanto más cobra, menos días cubre la generación.</span></div>
+    <div class="out">
       <div><b id="od">11 mar</b><span>último día cubierto</span></div>
-      <div><b id="on">70</b><span>días del año</span></div>
-      <div><b id="oi">0,191</b><span>ISSPA, años de haber</span></div>
+      <div><b id="on">70</b><span>días cubiertos</span></div>
+      <div><b id="oi">0,191</b><span>años de jubilaciones (ISSPA)</span></div>
     </div>
-    <svg id="cal" viewBox="0 0 600 200" role="img" aria-label="Los 365 días del año; en rosa, los cubiertos por los aportes"></svg>
-    <p class="note">Rosa: días que alcanzan los aportes. Apagado: lo paga el Tesoro. El informe fija la base en 0,191 años (70 días) para la cohorte 2024, con Ā = 14,57, τ = 21,77 % y ρ = 40,3 %.</p>
+    <p id="sum"></p>
+    <p id="sr" class="sr" role="status"></p>
+    <svg id="cal" viewBox="0 0 600 560" role="img" aria-label="Calendario de 365 círculos, uno por día"></svg>
+    <div class="legend"><span><i class="a"></i>Círculo lleno: cubierto por los aportes</span><span><i class="b"></i>Círculo vacío: lo paga el Tesoro</span></div>
+    <p class="note">El informe parte de 0,191 años (70 días) para la generación 2024, con Ā = 14,57, τ = 21,77 % y ρ = 40,3 %.</p>
   </div>
 </section>
 
 <section aria-labelledby="l">
   <h2 id="l">Qué mide y qué no</h2>
+  <p>Es un indicador simple y, por eso, tiene límites. Conviene tenerlos presentes.</p>
   <ul>
-    <li>Es una identidad contable: no modela si la gente cambia su conducta cuando suben los aportes.</li>
-    <li>Supone que la generación 2024 tendrá la misma densidad de aportes que hoy.</li>
-    <li>Cuenta solo aportes; deja afuera impuestos asignados y saltos de productividad.</li>
-    <li>No es una proyección de caja: es un termómetro de cuánto puede sostener cada generación con sus propios aportes.</li>
+    <li><b>No predice cómo reacciona la gente.</b> Es una cuenta que cierra por definición (una “identidad contable”): no supone que la gente cambie su conducta si suben los aportes.</li>
+    <li><b>Supone que todo sigue igual.</b> Usa para la generación 2024 la misma densidad de aportes que hoy.</li>
+    <li><b>Cuenta solo aportes.</b> Deja afuera los impuestos asignados a jubilaciones y los saltos de productividad.</li>
+    <li><b>No es un pronóstico de las cuentas del Estado.</b> Es un termómetro: indica cuánto puede sostener cada generación con sus propios aportes.</li>
   </ul>
 </section>
 
 <footer>
-  <p><b>Fuentes:</b> DEIS, RENAPER, ONU WPP 2024, INDEC (EPH), ANSES y Ley 24.241.</p>
+  <p><b>Fuentes:</b> DEIS, RENAPER, ONU (WPP 2024), INDEC (EPH), ANSES, CELADE y Ley 24.241.</p>
   <p>UADE · Taller de Indicadores Económicos</p>
 </footer>
 </main>
@@ -238,12 +309,20 @@ function draw(){
   const isspa=BASE*(t/T0)*(a/A0)*(R0/r); const dias=Math.min(365,Math.round(isspa*365)); const [d,m]=fecha(dias);
   $("tgfo").textContent=fm(t,2); $("apoo").textContent=fm(a,1)+" años"; $("rhoo").textContent=fm(r,1)+" %";
   $("od").textContent=d+" "+MES[m]; $("on").textContent=dias; $("oi").textContent=fm(isspa,3);
-  let g=""; const C=26,P=22,X0=14,Y0=10;
-  for(let k=0;k<365;k++){g+=`<circle cx="${X0+(k%C)*P+7}" cy="${Y0+Math.floor(k/C)*P+7}" r="7" fill="${k<dias?'var(--pink)':'var(--line)'}"/>`}
+  let g=""; const C=20,P=29,X0=10,Y0=10;
+  for(let k=0;k<365;k++){const cx=X0+(k%C)*P+14.5, cy=Y0+Math.floor(k/C)*P+14.5;
+    g+= k<dias ? `<circle cx="${cx}" cy="${cy}" r="11" fill="#EE8AB6"/>` : `<circle cx="${cx}" cy="${cy}" r="9.5" fill="none" stroke="#9A8095" stroke-width="2"/>`}
   $("cal").innerHTML=g;
+  const txt="Los aportes alcanzan hasta el "+d+" de "+MESL[m]+": "+dias+" días. Del día siguiente al 31 de diciembre paga el Tesoro.";
+  $("cal").setAttribute("aria-label","Calendario de 365 círculos, uno por día. "+txt);
+  $("tgf").setAttribute("aria-valuetext",fm(t,2)+" hijos por mujer"); $("apo").setAttribute("aria-valuetext",fm(a,1)+" años de aporte"); $("rho").setAttribute("aria-valuetext",fm(r,1)+" por ciento");
+  clearTimeout(window.__sr); window.__sr=setTimeout(()=>{$("sr").textContent=txt},600);
+  $("sum").innerHTML="Los aportes cubren <b>"+dias+" días</b> (hasta el <b>"+d+" de "+MESL[m]+"</b>). Los otros <b>"+(365-dias)+" días</b> los paga el Tesoro.";
 }
-["tgf","apo","rho"].forEach(i=>$(i).addEventListener("input",draw));
-document.querySelectorAll("#pre button").forEach(b=>b.addEventListener("click",()=>{$("tgf").value=b.dataset.t;$("apo").value=b.dataset.a;$("rho").value=R0;draw()}));
+const btns=[...document.querySelectorAll("#pre button")];
+function mark(){const t=+$("tgf").value,a=+$("apo").value,r=+$("rho").value;btns.forEach(b=>b.setAttribute("aria-pressed",(+b.dataset.t===t&&+b.dataset.a===a&&r===R0)?"true":"false"))}
+["tgf","apo","rho"].forEach(i=>$(i).addEventListener("input",()=>{draw();mark()}));
+document.querySelectorAll("#pre button").forEach(b=>b.addEventListener("click",()=>{$("tgf").value=b.dataset.t;$("apo").value=b.dataset.a;$("rho").value=R0;draw();mark()}));
 draw();
 
 /* Fórmula con scroll: resalta el término del paso que está en pantalla */
@@ -265,6 +344,17 @@ draw();
   }
   let raf=0; addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;pick()})},{passive:true});
   addEventListener("resize",pick); pick();
+})();
+
+/* Fórmula fija: si no entra en el ancho disponible, se achica hasta que entre (nunca desborda). */
+(function(){
+  const eq=$("eq");
+  function fit(){
+    eq.style.fontSize="";
+    const avail=eq.clientWidth, need=eq.scrollWidth;
+    if(need>avail){const fs=parseFloat(getComputedStyle(eq).fontSize); eq.style.fontSize=Math.floor(fs*avail/need*0.97*10)/10+"px"}
+  }
+  fit(); addEventListener("resize",fit); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
 </script>
 </body>
