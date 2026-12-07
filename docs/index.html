@@ -40,7 +40,7 @@ td:first-child{font-family:var(--display);font-size:22px;color:var(--sky);white-
 .ctl output{color:var(--sky);font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--pink);height:32px}
 .seg{display:flex;gap:8px}
-.seg button{font-size:15px;flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.seg button{font-size:14px;flex:1;min-width:0;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--pink);color:#2B0F2A;border-color:var(--pink)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
@@ -57,7 +57,7 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line);padding
 .scrolly{position:relative;display:block}
 .stick{position:sticky;top:0;z-index:2;padding:12px 0 14px;background:linear-gradient(var(--bg) 82%,transparent)}
 .stick .card{padding:16px 14px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.eq{font-family:var(--display);font-size:clamp(24px,7vw,34px);display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:.25em;white-space:nowrap}
+.eq{font-family:var(--display);font-size:clamp(18px,5.6vw,32px);display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:.25em;white-space:nowrap}
 .eq .frac{margin:0 .15em}
 .eq .frac>span:first-child{transition:border-color .35s}
 .t{display:inline-block;padding:.05em .18em;border-radius:8px;transition:opacity .35s,color .35s,background-color .35s,transform .35s}
