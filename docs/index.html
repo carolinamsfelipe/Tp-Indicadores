@@ -294,6 +294,105 @@ th[scope=row]{text-transform:none;letter-spacing:0;font-family:var(--display);fo
   </ul>
 </section>
 
+<section aria-labelledby="v" id="pruebas">
+  <h2 id="v">Los cinco pilares de validación</h2>
+  <p>El ISSPA es una identidad contable, no una regresión. Estas son las cinco pruebas del informe: tocá los controles.</p>
+
+  <div class="card pr"><h3 class="sub">Pilar 1 · Sensibilidad (tornado)</h3>
+    <p class="note">Un supuesto por vez, cohorte 2024. Tocá una barra.</p>
+    <div id="g1"></div><p id="t1" class="res" aria-live="polite"></p>
+  </div>
+
+  <div class="card pr"><h3 class="sub">Pilar 2 · Descomposición Campbell-Shiller</h3>
+    <label>Ver <select id="s2"><option value="c">Caída 2000-2024</option><option value="v">Varianza interanual</option></select></label>
+    <div id="g2"></div><p id="t2" class="res" aria-live="polite"></p>
+  </div>
+
+  <div class="card pr"><h3 class="sub">Pilar 3 · Bootstrap de Ā (EPH)</h3>
+    <label>Rango <select id="s3b"><option value="0">Informe: 13,82 a 15,31</option><option value="1">Recalculado por vivienda: 13,43 a 15,78</option></select></label>
+    <label for="s3">Años de aporte: <b id="o3"></b></label><input type="range" id="s3" step="0.01">
+    <div id="g3"></div><p id="t3" class="res" aria-live="polite"></p>
+  </div>
+
+  <div class="card pr"><h3 class="sub">Pilar 4 · Monte Carlo (10.000 sorteos)</h3>
+    <label for="s4">Máximo de años de aporte: <b id="o4a"></b></label><input type="range" id="s4" min="15" max="30" step="0.1" value="23.6">
+    <label for="s4e">Error demográfico: <b id="o4e"></b></label><input type="range" id="s4e" min="0" max="20" step="1" value="3">
+    <button type="button" id="b4">Volver a sortear</button>
+    <div id="g4"></div><p id="t4" class="res" aria-live="polite"></p>
+  </div>
+
+  <div class="card pr"><h3 class="sub">Pilar 5 · In-sample / out-of-sample y test de Chow</h3>
+    <label for="s5">Corte: <b id="o5"></b></label><input type="range" id="s5" min="1980" max="2018" value="2011">
+    <div id="g5"></div><p id="t5" class="res" aria-live="polite"></p>
+  </div>
+</section>
+<style>
+.pr{display:flex;flex-direction:column;gap:.6rem}.pr h3{margin:0}
+.pr label{font-weight:600;display:flex;flex-direction:column;gap:.25rem}
+.pr select,.pr button{font:inherit;font-size:1rem;min-height:2.75rem;border-radius:.6rem;border:1px solid var(--edge);background:var(--bg);color:var(--ink);padding:0 .5rem;max-width:100%}
+.pr svg text{fill:var(--mute);font-family:var(--body);font-size:12px}
+.pr .res{font-weight:700}
+.pr [data-i]{cursor:pointer}
+</style>
+<script>
+(function(){
+const S=[[1950,0.444145],[1951,0.431936],[1952,0.400283],[1953,0.402555],[1954,0.381543],[1955,0.363053],[1956,0.384378],[1957,0.391962],[1958,0.424662],[1959,0.437707],[1960,0.417915],[1961,0.43452],[1962,0.419856],[1963,0.421446],[1964,0.419935],[1965,0.409288],[1966,0.398643],[1967,0.408153],[1968,0.408301],[1969,0.456722],[1970,0.416192],[1971,0.448839],[1972,0.474815],[1973,0.479248],[1974,0.493085],[1975,0.502981],[1976,0.50176],[1977,0.488875],[1978,0.484168],[1979,0.512612],[1980,0.492803],[1981,0.488784],[1982,0.452356],[1983,0.438711],[1984,0.419512],[1985,0.428555],[1986,0.438285],[1987,0.415141],[1988,0.415752],[1989,0.394176],[1990,0.387585],[1991,0.375335],[1992,0.361742],[1993,0.325932],[1994,0.335098],[1995,0.324195],[1996,0.316543],[1997,0.312146],[1998,0.318179],[1999,0.30719],[2000,0.312161],[2001,0.303894],[2002,0.323234],[2003,0.330736],[2004,0.372764],[2005,0.347486],[2006,0.324311],[2007,0.324003],[2008,0.343178],[2009,0.340098],[2010,0.342378],[2011,0.340845],[2012,0.329915],[2013,0.335593],[2014,0.344013],[2015,0.3398],[2016,0.321328],[2017,0.311275],[2018,0.303608],[2019,0.278006],[2020,0.238269],[2021,0.238547],[2022,0.224776],[2023,0.211021],[2024,0.190752]], q=i=>document.getElementById(i), f=(x,n=3)=>x.toFixed(n).replace('.',',');
+const P='#EE8AB6',C='#A9D4EC',I='#FFE9F2',B=0.191,C0=0.312;
+const svg=(h,c,l)=>`<svg viewBox="0 0 340 ${h}" role="img" aria-label="${l}">${c}</svg>`;
+const tx=(x,y,t,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const rc=(x,y,w,h,c,x2='')=>`<rect x="${x}" y="${y}" width="${Math.max(w,0)}" height="${Math.max(h,0)}" fill="${c}" ${x2}/>`;
+const ln=(a,b,c,d,col,w=2,da='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${da}"/>`;
+/* 1 tornado */
+const T=[['Ā: 50 % de independientes',.309],['τ: sector público 27 %',.237],['Ā: regla PP07I (17,8)',.233],['J: todos a los 65',.211],['τ: inciso b SIPA 23,35 %',.205],['ρ: moratorias al 50 %',.159],['τ: efectiva neta 18,3 %',.160],['ρ: sin moratorias 56,3 %',.137]];
+function p1(k){const X=v=>(v-.1)/.25*330;let s=ln(X(B),0,X(B),292,I,1)+ln(X(C0),0,X(C0),292,P,2,'4 3');
+ T.forEach(([n,v],i)=>{const y=i*36,a=X(Math.min(v,B)),w=Math.abs(X(v)-X(B));
+  s+=`<g data-i="${i}" tabindex="0" role="button" aria-label="${n}: ${f(v)}">`+rc(0,y,340,36,'transparent')+`<text x="0" y="${y+13}" stroke="#4A1D45" stroke-width="4" paint-order="stroke">${n}</text>`+rc(a,y+18,w,13,v>B?C:P,i==k?`stroke="${I}" stroke-width="2"`:'')+'</g>';});
+ s+=tx(X(B),304,'2024: 0,191','middle')+tx(X(C0),304,'2000: 0,312','middle');
+ q('g1').innerHTML=svg(310,s,'Tornado de sensibilidad');
+ const [n,v]=T[k];q('t1').textContent=`${n}: ${f(v)} años (${v>B?'+':''}${f((v/B-1)*100,1)} %). ${v<C0?'Sigue abajo de la generación 2000.':''}`;
+ q('g1').querySelectorAll('[data-i]').forEach(e=>{e.onclick=()=>p1(+e.dataset.i);e.onkeydown=ev=>{if(ev.key=='Enter')p1(+e.dataset.i)}});}
+/* 2 */
+function p2(){const v=q('s2').value;let s='';
+ const d=v=='c'?[['Nacimientos',107.6],['Jubilados (J*)',21.5],['Supervivencia',-10.1],['Años de aporte',-19.0]]:[['Nacimientos',85.2],['Resto',14.8]];
+ d.forEach(([n,x],i)=>{const y=i*34,w=Math.abs(x)*1.1;s+=tx(0,y+20,n)+rc(x>0?170:170-w,y+6,w,20,x>0?P:C)+tx(x>0?174+w:174,y+21,f(x,1)+' %')});
+ q('g2').innerHTML=svg(d.length*34+4,s,'Descomposición del índice');
+ q('t2').textContent=v=='c'?'Los nacimientos explican 107,6 % de la caída; el resto la amortigua en parte.':'Los nacimientos explican 85,2 % de la varianza interanual.';}
+/* 3 */
+function r3(){return q('s3b').value=='0'?[13.82,15.31]:[13.43,15.78]}
+function p3(reset){const [a,b]=r3(),el=q('s3');if(reset){el.min=a;el.max=b;el.value=14.57}
+ const v=+el.value,X=x=>(x-13)/3.2*340,i=x=>B*x/14.57;q('o3').textContent=f(v,2);
+ let s=rc(X(a),20,X(b)-X(a),24,P,'opacity=".35"')+ln(X(14.57),14,X(14.57),50,I,1)+ln(X(v),14,X(v),50,C,4)+[13,14,15,16].map(x=>tx(X(x),66,x,x==13?'start':'middle')).join('');
+ q('g3').innerHTML=svg(72,s,'Intervalo de años de aporte');
+ q('t3').textContent=`Índice 2024: ${f(i(v))}. Intervalo: ${f(i(a))} a ${f(i(b))}.`;}
+/* 4 */
+let seed=42;
+const rnd=()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=(t+Math.imul(t^t>>>7,61|t))^t;return((t^t>>>14)>>>0)/4294967296};
+const tri=(a,m,b)=>{const u=rnd(),c=(m-a)/(b-a);return u<c?a+Math.sqrt(u*(b-a)*(m-a)):b-Math.sqrt((1-u)*(b-a)*(b-m))};
+let s0=42;
+function p4(){const mx=+q('s4').value,e=+q('s4e').value/100;q('o4a').textContent=f(mx,1);q('o4e').textContent='±'+q('s4e').value+' %';seed=s0;
+ const v=[];for(let i=0;i<10000;i++){const A=tri(13.5,14.57,mx),t=.183+rnd()*.0505,r=tri(.371,.403,.563),z=Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd());v.push(B*A/14.57*t/.2177*.403/r*(1+e*z))}
+ v.sort((a,b)=>a-b);const lo=.08,hi=.45,n=60,h=Array(n).fill(0);v.forEach(x=>h[Math.min(n-1,Math.max(0,Math.floor((x-lo)/(hi-lo)*n)))]++);
+ const M=Math.max(...h),X=x=>(x-lo)/(hi-lo)*340;
+ let s=h.map((y,i)=>rc(i*340/n,140-y/M*120,340/n-.6,y/M*120,lo+i*(hi-lo)/n<C0?P:C)).join('')+ln(X(v[5000]),8,X(v[5000]),140,I)+ln(X(C0),8,X(C0),140,C)+tx(X(C0)+4,16,'2000: 0,312')+[.1,.2,.3,.4].map(x=>tx(X(x),156,f(x,1),'middle')).join('');
+ q('g4').innerHTML=svg(162,s,'Histograma de Monte Carlo');
+ q('t4').textContent=`Mediana ${f(v[5000])}. Banda 90 %: ${f(v[500])} a ${f(v[9500])}. Alcanzan a 2000: ${f(v.filter(x=>x>=C0).length/100,2)} %.`;}
+/* 5 */
+const ols=d=>{const n=d.length,mx=d.reduce((a,e)=>a+e[0],0)/n,my=d.reduce((a,e)=>a+e[1],0)/n,b=d.reduce((a,e)=>a+(e[0]-mx)*(e[1]-my),0)/d.reduce((a,e)=>a+(e[0]-mx)**2,0),y=x=>my+b*(x-mx);return{b,y,rss:d.reduce((a,e)=>a+(e[1]-y(e[0]))**2,0)}};
+function p5(){const c=+q('s5').value,g1=S.filter(e=>e[0]<c),g2=S.filter(e=>e[0]>=c),a=ols(g1),b=ols(g2),t=ols(S),F=((t.rss-a.rss-b.rss)/2)/((a.rss+b.rss)/(S.length-4));
+ q('o5').textContent=`in-sample hasta ${c-1}, out-of-sample desde ${c}`;
+ const X=x=>28+(x-1950)/74*308,Y=v=>130-(v-.15)/.4*125,pl=(d,col)=>`<polyline fill="none" stroke="${col}" stroke-width="2" points="${d.map(e=>X(e[0])+','+Y(e[1])).join(' ')}"/>`;
+ let s=`<polygon fill="${P}" opacity=".3" points="${g2.map(e=>X(e[0])+','+Y(a.y(e[0]))).join(' ')} ${[...g2].reverse().map(e=>X(e[0])+','+Y(e[1])).join(' ')}"/>`+pl(g1,I)+pl(g2,P)+ln(X(c),Y(a.y(c)),X(2024),Y(a.y(2024)),C,2,'5 4')+ln(X(c),5,X(c),130,C,1)+[.2,.3,.4,.5].map(v=>tx(0,Y(v)+4,f(v,1))).join('')+[1960,1980,2000,2020].map(x=>tx(X(x),145,x,'middle')).join('');
+ const W=300/g2.length;
+ g2.forEach((e,i)=>{const gap=(e[1]/a.y(e[0])-1)*100;s+=rc(28+i*W,165,W*.7,Math.abs(gap)*.9,gap<0?P:C)});
+ const gap=(S[S.length-1][1]/a.y(2024)-1)*100;
+ s+=ln(28,165,336,165,I,1)+tx(28,160,'Brecha contra la tendencia')+tx(336,160,'2024: '+f(gap,1)+' %','end');
+ q('g5').innerHTML=svg(215,s,'Serie in-sample y out-of-sample con brecha');
+ q('t5').textContent=`F = ${f(F,2)}. Brecha 2024: ${f(gap,1)} %. La pendiente se multiplica por ${f(Math.abs(b.b/a.b),1)}.`;}
+q('s2').oninput=p2;q('s3').oninput=()=>p3();q('s3b').oninput=()=>p3(true);q('s4').oninput=p4;q('s4e').oninput=p4;q('b4').onclick=()=>{s0=Math.floor(Math.random()*1e9);p4()};q('s5').oninput=p5;
+p1(0);p2();p3(true);p4();p5();
+})();
+</script>
+
 <footer>
   <p><b>Fuentes:</b> DEIS, RENAPER, ONU (WPP 2024), INDEC (EPH), ANSES, CELADE y Ley 24.241.</p>
   <p>UADE · Taller de Indicadores Económicos</p>
@@ -355,6 +454,51 @@ draw();
     if(need>avail){const fs=parseFloat(getComputedStyle(eq).fontSize); eq.style.fontSize=Math.floor(fs*avail/need*0.97*10)/10+"px"}
   }
   fit(); addEventListener("resize",fit); if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+</script>
+<style>
+[hidden]{display:none!important}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:.25rem;background:var(--bg);padding:.5rem var(--pad);border-bottom:1px solid var(--line);justify-content:center}
+.tabs button,.pills button,.next{font-family:inherit;font-weight:700;cursor:pointer;border:1px solid var(--edge);background:transparent;color:var(--ink);border-radius:.7rem}
+.tabs button{flex:1;max-width:8rem;min-width:0;min-height:2.75rem;font-size:.85rem;padding:0 .1rem}
+.tabs button[aria-pressed=true],.pills button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#2B0F2A}
+.pills{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+.pills button{grid-column:span 2;min-height:3rem;font-size:.9rem;padding:.2rem}
+.pills button:nth-child(n+4){grid-column:span 3}
+.next{min-height:3rem;font-size:1rem;border-color:var(--pink)}
+.js .stick{top:var(--tabs,3.8rem)}
+details.res summary{cursor:pointer;font-weight:700;min-height:2.75rem;display:flex;align-items:center;color:var(--sky)}
+</style>
+<script>
+(function(){
+const m=document.querySelector('main'), q=s=>m.querySelector(s);
+const P=[['inicio','Inicio',[q('header.hero'),q('.analogy')]],['calculo','Cálculo',[q('section[aria-labelledby=f]')]],['probar','Probalo',[q('section[aria-labelledby=s]')]],['pruebas','Pruebas',[q('#pruebas')]],['limites','Límites',[q('section[aria-labelledby=l]')]]];
+document.documentElement.classList.add('js');
+const el=(t,a={},x='')=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);e.textContent=x;return e};
+/* tabla de símbolos plegada */
+const h=q('h2.sub'), tw=h.nextElementSibling, d=el('details',{class:'res'});
+d.append(el('summary',{},h.textContent),tw); h.replaceWith(d);
+/* pruebas: de a una */
+const cards=[...m.querySelectorAll('#pruebas .pr')], pills=el('div',{class:'pills',role:'group','aria-label':'Elegir prueba'});
+const one=i=>{cards.forEach((c,j)=>c.hidden=i!==j);[...pills.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+['Sensibilidad','Causas','Bootstrap','Monte Carlo','Quiebre'].forEach((n,i)=>{const b=el('button',{type:'button'},(i+1)+' · '+n);b.onclick=()=>one(i);pills.append(b)});
+cards[0].before(pills); q('#pruebas > p').textContent='Cinco pruebas para ver si el resultado se sostiene. Elegí una.'; one(0);
+/* pestañas */
+const nav=el('nav',{class:'tabs','aria-label':'Secciones'});
+function go(i,move){
+  P.forEach((p,j)=>{p[2].forEach(e=>e.hidden=i!==j);nav.children[j].setAttribute('aria-pressed',i===j)});
+  if(move){history.replaceState(null,'','#'+P[i][0]);scrollTo(0,0)}
+  dispatchEvent(new Event('resize'));
+}
+P.forEach((p,i)=>{const b=el('button',{type:'button'},p[1]);b.onclick=()=>go(i,true);nav.append(b);
+  if(i<P.length-1){const n=el('button',{type:'button',class:'next'},'Seguir: '+P[i+1][1]+' →');n.onclick=()=>go(i+1,true);
+    const last=p[2][p[2].length-1];
+    if(last.tagName==='SECTION')last.append(n); else {p[2].push(n);last.after(n)}}
+});
+m.before(nav);
+const size=()=>document.documentElement.style.setProperty('--tabs',nav.offsetHeight+'px');
+size();addEventListener('resize',size);
+go(Math.max(0,P.findIndex(p=>'#'+p[0]===location.hash)),false);
 })();
 </script>
 </body>
