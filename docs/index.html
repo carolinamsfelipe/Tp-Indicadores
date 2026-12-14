@@ -299,7 +299,8 @@ th[scope=row]{text-transform:none;letter-spacing:0;font-family:var(--display);fo
   <p>El ISSPA es una identidad contable, no una regresión. Estas son las cinco pruebas del informe: tocá los controles.</p>
 
   <div class="card pr"><h3 class="sub">Pilar 1 · Sensibilidad (tornado)</h3>
-    <p class="note">Un supuesto por vez, cohorte 2024. Tocá una barra.</p>
+    <p class="note">Un supuesto por vez, cohorte 2024. Tocá una barra para ver el detalle.</p>
+    <p class="leg"><span><i style="background:#A9D4EC"></i>Sube el índice</span><span><i style="background:#EE8AB6"></i>Lo baja</span></p>
     <div id="g1"></div><p id="t1" class="res" aria-live="polite"></p>
   </div>
 
@@ -330,7 +331,8 @@ th[scope=row]{text-transform:none;letter-spacing:0;font-family:var(--display);fo
 .pr{display:flex;flex-direction:column;gap:.6rem}.pr h3{margin:0}
 .pr label{font-weight:600;display:flex;flex-direction:column;gap:.25rem}
 .pr select,.pr button{font:inherit;font-size:1rem;min-height:2.75rem;border-radius:.6rem;border:1px solid var(--edge);background:var(--bg);color:var(--ink);padding:0 .5rem;max-width:100%}
-.pr svg text{fill:var(--mute);font-family:var(--body);font-size:12px}
+.pr svg text{fill:var(--ink);font-family:var(--body);font-size:15px}
+.pr .leg{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:1rem;margin:0}.pr .leg i{display:inline-block;width:.9rem;height:.9rem;border-radius:.2rem;margin-right:.4rem;vertical-align:-.1rem}
 .pr .res{font-weight:700}
 .pr [data-i]{cursor:pointer}
 </style>
@@ -344,18 +346,21 @@ const rc=(x,y,w,h,c,x2='')=>`<rect x="${x}" y="${y}" width="${Math.max(w,0)}" he
 const ln=(a,b,c,d,col,w=2,da='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="${w}" stroke-dasharray="${da}"/>`;
 /* 1 tornado */
 const T=[['Ā: 50 % de independientes',.309],['τ: sector público 27 %',.237],['Ā: regla PP07I (17,8)',.233],['J: todos a los 65',.211],['τ: inciso b SIPA 23,35 %',.205],['ρ: moratorias al 50 %',.159],['τ: efectiva neta 18,3 %',.160],['ρ: sin moratorias 56,3 %',.137]];
-function p1(k){const X=v=>(v-.1)/.25*330;let s=ln(X(B),0,X(B),292,I,1)+ln(X(C0),0,X(C0),292,P,2,'4 3');
- T.forEach(([n,v],i)=>{const y=i*36,a=X(Math.min(v,B)),w=Math.abs(X(v)-X(B));
-  s+=`<g data-i="${i}" tabindex="0" role="button" aria-label="${n}: ${f(v)}">`+rc(0,y,340,36,'transparent')+`<text x="0" y="${y+13}" stroke="#4A1D45" stroke-width="4" paint-order="stroke">${n}</text>`+rc(a,y+18,w,13,v>B?C:P,i==k?`stroke="${I}" stroke-width="2"`:'')+'</g>';});
- s+=tx(X(B),304,'2024: 0,191','middle')+tx(X(C0),304,'2000: 0,312','middle');
- q('g1').innerHTML=svg(310,s,'Tornado de sensibilidad');
+function p1(k){const X=v=>(v-.1)/.25*330,R=54,top=6;let s='';
+ T.forEach(([n,v],i)=>{const y=top+i*R,up=v>B,x0=X(B),x1=X(v),a=Math.min(x0,x1),w=Math.abs(x1-x0),by=y+25,bh=20,sel=i==k,lab=f(v),inside=up&&x1+52>315;
+  s+=`<g data-i="${i}" tabindex="0" role="button" aria-label="${n}: ${lab}">`+rc(0,y,340,R-4,sel?'rgba(255,233,242,.12)':'transparent','rx="8"')+`<text x="8" y="${y+19}">${n}</text>`+ln(x0,by-3,x0,by+bh+3,I,1.5)+ln(X(C0),by-3,X(C0),by+bh+3,P,2,'4 3')+rc(a,by,w,bh,up?C:P,sel?`stroke="${I}" stroke-width="2"`:'');
+  s+= inside?`<text x="${x1-6}" y="${by+15}" text-anchor="end" style="fill:#2B0F2A;font-weight:700">${lab}</text>`: up?`<text x="${x1+6}" y="${by+15}" style="font-weight:700">${lab}</text>`:`<text x="${a-6}" y="${by+15}" text-anchor="end" style="font-weight:700">${lab}</text>`;
+  s+='</g>';});
+ const ya=top+T.length*R+12;
+ s+=ln(X(B),ya-12,X(B),ya-4,I,1.5)+tx(X(B),ya+12,'2024: 0,191','middle')+ln(X(C0),ya-12,X(C0),ya-4,P,2)+tx(X(C0),ya+12,'2000: 0,312','middle');
+ q('g1').innerHTML=svg(ya+22,s,'Tornado de sensibilidad');
  const [n,v]=T[k];q('t1').textContent=`${n}: ${f(v)} años (${v>B?'+':''}${f((v/B-1)*100,1)} %). ${v<C0?'Sigue abajo de la generación 2000.':''}`;
  q('g1').querySelectorAll('[data-i]').forEach(e=>{e.onclick=()=>p1(+e.dataset.i);e.onkeydown=ev=>{if(ev.key=='Enter')p1(+e.dataset.i)}});}
 /* 2 */
 function p2(){const v=q('s2').value;let s='';
  const d=v=='c'?[['Nacimientos',107.6],['Jubilados (J*)',21.5],['Supervivencia',-10.1],['Años de aporte',-19.0]]:[['Nacimientos',85.2],['Resto',14.8]];
- d.forEach(([n,x],i)=>{const y=i*34,w=Math.abs(x)*1.1;s+=tx(0,y+20,n)+rc(x>0?170:170-w,y+6,w,20,x>0?P:C)+tx(x>0?174+w:174,y+21,f(x,1)+' %')});
- q('g2').innerHTML=svg(d.length*34+4,s,'Descomposición del índice');
+ d.forEach(([n,x],i)=>{const y=i*40,w=Math.abs(x)*.95;s+=tx(0,y+26,n)+rc(x>0?150:150-w,y+8,w,24,x>0?P:C)+tx(x>0?154+w:154,y+26,f(x,1)+' %')});
+ q('g2').innerHTML=svg(d.length*40+4,s,'Descomposición del índice');
  q('t2').textContent=v=='c'?'Los nacimientos explican 107,6 % de la caída; el resto la amortigua en parte.':'Los nacimientos explican 85,2 % de la varianza interanual.';}
 /* 3 */
 function r3(){return q('s3b').value=='0'?[13.82,15.31]:[13.43,15.78]}
@@ -381,12 +386,12 @@ const ols=d=>{const n=d.length,mx=d.reduce((a,e)=>a+e[0],0)/n,my=d.reduce((a,e)=
 function p5(){const c=+q('s5').value,g1=S.filter(e=>e[0]<c),g2=S.filter(e=>e[0]>=c),a=ols(g1),b=ols(g2),t=ols(S),F=((t.rss-a.rss-b.rss)/2)/((a.rss+b.rss)/(S.length-4));
  q('o5').textContent=`in-sample hasta ${c-1}, out-of-sample desde ${c}`;
  const X=x=>28+(x-1950)/74*308,Y=v=>130-(v-.15)/.4*125,pl=(d,col)=>`<polyline fill="none" stroke="${col}" stroke-width="2" points="${d.map(e=>X(e[0])+','+Y(e[1])).join(' ')}"/>`;
- let s=`<polygon fill="${P}" opacity=".3" points="${g2.map(e=>X(e[0])+','+Y(a.y(e[0]))).join(' ')} ${[...g2].reverse().map(e=>X(e[0])+','+Y(e[1])).join(' ')}"/>`+pl(g1,I)+pl(g2,P)+ln(X(c),Y(a.y(c)),X(2024),Y(a.y(2024)),C,2,'5 4')+ln(X(c),5,X(c),130,C,1)+[.2,.3,.4,.5].map(v=>tx(0,Y(v)+4,f(v,1))).join('')+[1960,1980,2000,2020].map(x=>tx(X(x),145,x,'middle')).join('');
+ let s=`<polygon fill="${P}" opacity=".3" points="${g2.map(e=>X(e[0])+','+Y(a.y(e[0]))).join(' ')} ${[...g2].reverse().map(e=>X(e[0])+','+Y(e[1])).join(' ')}"/>`+pl(g1,I)+pl(g2,P)+ln(X(c),Y(a.y(c)),X(2024),Y(a.y(2024)),C,2,'5 4')+ln(X(c),5,X(c),130,C,1)+[.2,.3,.4,.5].map(v=>tx(0,Y(v)+4,f(v,1))).join('')+[1960,1980,2000,2020].map(x=>tx(X(x),152,x,'middle')).join('');
  const W=300/g2.length;
- g2.forEach((e,i)=>{const gap=(e[1]/a.y(e[0])-1)*100;s+=rc(28+i*W,165,W*.7,Math.abs(gap)*.9,gap<0?P:C)});
+ g2.forEach((e,i)=>{const gap=(e[1]/a.y(e[0])-1)*100;s+=rc(28+i*W,198,W*.7,Math.abs(gap)*.9,gap<0?P:C)});
  const gap=(S[S.length-1][1]/a.y(2024)-1)*100;
- s+=ln(28,165,336,165,I,1)+tx(28,160,'Brecha contra la tendencia')+tx(336,160,'2024: '+f(gap,1)+' %','end');
- q('g5').innerHTML=svg(215,s,'Serie in-sample y out-of-sample con brecha');
+ s+=ln(28,198,336,198,I,1)+tx(28,188,'Brecha contra la tendencia')+tx(336,188,'2024: '+f(gap,1)+' %','end');
+ q('g5').innerHTML=svg(246,s,'Serie in-sample y out-of-sample con brecha');
  q('t5').textContent=`F = ${f(F,2)}. Brecha 2024: ${f(gap,1)} %. La pendiente se multiplica por ${f(Math.abs(b.b/a.b),1)}.`;}
 q('s2').oninput=p2;q('s3').oninput=()=>p3();q('s3b').oninput=()=>p3(true);q('s4').oninput=p4;q('s4e').oninput=p4;q('b4').onclick=()=>{s0=Math.floor(Math.random()*1e9);p4()};q('s5').oninput=p5;
 p1(0);p2();p3(true);p4();p5();
